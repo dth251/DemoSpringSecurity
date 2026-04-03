@@ -1,10 +1,280 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký </title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #3b82f6; /* Xanh dương E-learning */
+            --primary-hover: #2563eb;
+            --error-color: #ef4444;
+            --error-bg: #fee2e2;
+            --success-color: #10b981;
+            --success-bg: #d1fae5;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Background gradient nhẹ nhàng */
+            background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .register-card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .register-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .register-header h2 {
+            color: var(--text-main);
+            margin: 0 0 10px 0;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .register-header p {
+            color: var(--text-muted);
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-main);
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+        }
+
+        input::placeholder {
+            color: #9ca3af;
+        }
+
+        /* Hiệu ứng hiển thị thông báo mượt mà */
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .error-msg {
+            color: var(--error-color);
+            font-size: 0.85rem;
+            margin-top: 6px;
+            display: none;
+            animation: slideDown 0.3s ease forwards;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .error-msg::before {
+            font-size: 12px;
+        }
+
+        /* Lỗi tổng quan (Ví dụ: trùng username) */
+        .global-error {
+            background-color: var(--error-bg);
+            color: #b91c1c;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            border-left: 4px solid var(--error-color);
+            font-size: 14px;
+            animation: slideDown 0.3s ease forwards;
+        }
+
+        /* Thông báo thành công */
+        .success-msg {
+            background-color: var(--success-bg);
+            color: #065f46;
+            padding: 16px;
+            border-radius: 8px;
+            border-left: 4px solid var(--success-color);
+            margin-top: 20px;
+            display: none;
+            font-size: 15px;
+            text-align: center;
+            animation: slideDown 0.3s ease forwards;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            background-color: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+    </style>
 </head>
 <body>
-$END$
+
+<div class="register-card">
+    <div class="register-header">
+        <h2>Tạo tài khoản mới</h2>
+    </div>
+
+    <div id="globalError" class="global-error"></div>
+
+    <div class="form-group">
+        <label>Tên đăng nhập</label>
+        <input type="text" id="username" placeholder="Nhập username...">
+        <div id="error-username" class="error-msg" style="display: none;"></div>
+    </div>
+
+    <div class="form-group">
+        <label>Địa chỉ Email</label>
+        <input type="email" id="email" placeholder="example@gmail.com">
+        <div id="error-email" class="error-msg" style="display: none;"></div>
+    </div>
+
+    <div class="form-group">
+        <label>Họ và tên</label>
+        <input type="text" id="fullName" placeholder="VD: Nguyễn Văn A">
+        <div id="error-fullName" class="error-msg" style="display: none;"></div>
+    </div>
+
+    <div class="form-group">
+        <label>Mật khẩu</label>
+        <input type="password" id="password" placeholder="Tối thiểu 6 ký tự">
+        <div id="error-password" class="error-msg" style="display: none;"></div>
+    </div>
+
+    <button id="submitBtn" onclick="handleRegister()">Đăng ký ngay</button>
+
+    <div id="successMsg" class="success-msg"></div>
+</div>
+
+<script>
+    async function handleRegister() {
+        const btn = document.getElementById('submitBtn');
+        const originalBtnText = btn.innerText;
+
+        // 1. Reset trạng thái UI
+        document.querySelectorAll('.error-msg').forEach(el => el.style.display = 'none');
+        document.getElementById('globalError').style.display = 'none';
+        document.getElementById('successMsg').style.display = 'none';
+
+        // Disable nút và hiện trạng thái loading
+        btn.disabled = true;
+        btn.innerText = 'Đang xử lý...';
+
+        const data = {
+            username: document.getElementById('username').value,
+            email: document.getElementById('email').value,
+            fullName: document.getElementById('fullName').value,
+            password: document.getElementById('password').value
+        };
+
+        try {
+            const response = await fetch('http://localhost:8080/api/v1/auth/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                // Thành công
+                const successDiv = document.getElementById('successMsg');
+                successDiv.innerText = result.message;
+                successDiv.style.display = 'block';
+
+                // Xóa dữ liệu trong form
+                document.querySelectorAll('input').forEach(i => i.value = '');
+            }
+            else if (response.status === 400) {
+                // Lỗi Validation
+                for (const [field, message] of Object.entries(result)) {
+                    const errorDiv = document.getElementById(`error-${field}`);
+                    if (errorDiv) {
+                        errorDiv.innerText = message;
+                        errorDiv.style.display = 'flex'; // Dùng flex để icon inline với text
+                    }
+                }
+            }
+            else if (response.status === 409) {
+                // Lỗi trùng lặp
+                const globalError = document.getElementById('globalError');
+                globalError.innerText = result.error;
+                globalError.style.display = 'block';
+            }
+        } catch (error) {
+            const globalError = document.getElementById('globalError');
+            globalError.innerText = "Lỗi kết nối Server! Vui lòng thử lại sau.";
+            globalError.style.display = 'block';
+        } finally {
+            // Khôi phục lại trạng thái nút bấm
+            btn.disabled = false;
+            btn.innerText = originalBtnText;
+        }
+    }
+</script>
+
 </body>
 </html>
